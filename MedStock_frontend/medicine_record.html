@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Records Database</title>
+    <link rel="stylesheet" href="medicine_record.css">
+</head>
+<body>
+    <div class="database-container">
+        <button id="toggle-theme">🌙 Dark Mode</button>
+        <h2>💊 Medicine Records Database</h2>
+
+        
+        <form id="medicine-form">  <!-- Form for Medicine Entry -->
+            <div class="form-header">Enter Medicine Details</div>
+            <div class="form-body">
+                <div class="input-group">
+                    <label for="medicine-name">Medicine Name:</label>
+                    <input type="text" id="medicine-name" name="medicine-name" placeholder="e.g., Paracetamol" required>
+                </div>
+                <div class="input-group">
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" placeholder="e.g., 50" required>
+                </div>
+                <div class="input-group">
+                    <label for="expiry-date">Expiry Date:</label>
+                    <input type="date" id="expiry-date" name="expiry-date" required>
+                </div>
+                <div class="input-group">
+                    <label for="price">Price (per unit):</label>
+                    <input type="number" id="price" name="price" placeholder="e.g., 10" required>
+                </div>
+                <button type="submit" class="submit-btn">💾 Save to Database</button>
+            </div>
+        </form>
+
+        
+        <div id="confirmation-message" class="hidden">✅ Record Added Successfully!</div> <!-- Confirmation Message -->
+
+        
+        <input type="text" id="search-bar" placeholder="🔍 Search for medicines..." onkeyup="searchTable()">
+
+        
+        <div class="table-container"> <!-- Table for Medicine Records -->
+            <table id="medicine-table">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Medicine Name ⬆⬇</th>
+                        <th onclick="sortTable(1)">Quantity ⬆⬇</th>
+                        <th onclick="sortTable(2)">Expiry Date ⬆⬇</th>
+                        <th onclick="sortTable(3)">Price ⬆⬇</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Records will be added dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="medicine_record.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Body with gradient background */
+body {
+    display: flex;
+    background: linear-gradient(to right, #004d4d, #008080);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background-color: #002222;
+    color: white;
+    padding: 30px 20px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    color: #00cccc;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 20px 0;
+}
+
+.sidebar ul li a {
+    color: #b3ffff;
+    text-decoration: none;
+    font-size: 18px;
+    display: block;
+    padding: 8px 10px;
+    border-radius: 5px;
+}
+
+.sidebar ul li a:hover {
+    background-color: #004d4d;
+    color: #00e6e6;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+}
+
+/* Section Titles */
+section {
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+section h3 {
+    color: #00e6e6;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+/* Forms */
+form {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+}
+
+form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 500;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #003333;
+}
+
+form input:focus {
+    outline: 2px solid #00cccc;
+    background: #e0fafa;
+}
+
+/* Buttons */
+form button {
+    background-color: #00cccc;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form button:hover {
+    background-color: #009999;
+    transform: scale(1.05);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+table th, table td {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+table th {
+    background-color: #005959;
+    color: #b3ffff;
+    text-transform: uppercase;
+}
+
+table tr:hover {
+    background-color: rgba(0, 102, 102, 0.4);
+}
+
+/* Search Input */
+#search-stock {
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: #003333;
+    background: #ffffff;
+}
+
+#search-stock:focus {
+    outline: 2px solid #00cccc;
+}
+
+/* Notifications List */
+#notifications ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #ffcc00;
+}
+
+#notifications ul li {
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    section {
+        margin: 15px 0;
+    }
+}

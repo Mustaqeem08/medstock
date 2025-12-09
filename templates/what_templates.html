@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename = 'css/what_templates.css') }}">
+    <title>What is a template?</title>
+</head>
+<body>
+    In templates folder you can't render text folders as you are able to do in the static folder.<br>
+    In templates folder you have to create a proper html page (something like this one) and it will be rendered on the browser.<br>
+    And also when you want to render a page using templates you don't need to write the name of the file, you just need to write the routing name<br>
+    <br>
+    <br>
+    <br>
+    @abc.route('/template_example')<br>
+    def template_one():<br>
+    return render_template('what_templates.html')<br>
+    <br>
+    <br>
+    <br>
+
+    The routing name for this page is "template_example".
+    <br>
+    <br>
+    And unlike static folder which can be accessed just by typing "static" in url, a template cannot be accessed unless and until we provide some. routing like this one 
+<br>
+<br>
+<a href="template_num_2">
+    
+    <button>Click here</button>
+</a>
+</body>
+</html>

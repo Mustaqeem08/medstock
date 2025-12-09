@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Medicines</title>
+</head>
+<body>
+    <h1>Select Medicines to Purchase</h1>
+
+    {% if errors %}
+        <div style="color: red;">
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form action="{{ url_for('purchase_medicines') }}" method="POST">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Medicine Name</th>
+                    <th>Price</th>
+                    <th>Available Stock</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for medicine in medicines %}
+                <tr>
+                    <td>
+                        <input type="hidden" name="medicine_name[]" value="{{ medicine[1] }}">
+                        {{ medicine[1] }} <!-- Medicine Name -->
+                    </td>
+                    <td>
+                        <input type="hidden" name="medicine_price[]" value="{{ medicine[2] }}">
+                        ${{ medicine[2] }} <!-- Medicine Price -->
+                    </td>
+                    <td>{{ medicine[3] }} <!-- Available Stock --></td>
+                    <td>
+                        <input type="number" name="medicine_quantity[]" min="0" value="0" max="{{ medicine[3] }}">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+        <button type="submit">Confirm Purchase</button>
+    </form>
+</body>
+</html>

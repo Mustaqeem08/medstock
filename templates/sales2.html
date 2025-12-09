@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sales.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Sales Tracker</h1>
+      <p>Record daily sales of medicines and other products</p>
+    </header>
+
+    <!-- <section class="form-section">
+      <form id="sales-form">
+        <div id="product-rows">
+          <div class="product-row">
+            <input type="text" name="productName" placeholder="Product Name" required>
+            <input type="number" name="stock" placeholder="Stock" required>
+            <input type="number" name="price" placeholder="Price" step="0.01" required>
+            <input type="number" name="quantity" placeholder="Quantity" required>
+            <button type="button" class="remove-btn" onclick="removeRow(this)">🗑</button>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="button" id="add-row">Add Product</button>
+          <button type="submit">Save Sale</button>
+        </div>
+      </form>
+    </section> -->
+
+    {% if errors %}
+    <div style="color: red;">
+      <ul>
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+
+    <section class="sales-table">
+      
+      <h2>Sales Records</h2>
+      <form action="{{ url_for('sales') }}" method="POST">
+        <table>
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Stock</th>
+              <th>Price</th>
+              <th>Quantity Sold</th>
+            </tr>
+          </thead>
+          <tbody id="sales-table-body">
+            {% for medicine in medicines %}
+            <tr>
+              <td>
+                <input type="hidden" name="medicine_name[]" value="{{ medicine[1] }}">
+                {{ medicine[1] }}
+              </td>
+              <td>
+                <input type="hidden" name="medicine_stock[]" value="{{ medicine[2] }}">
+                {{ medicine[2] }}
+              </td>
+              <td>
+                <input type="hidden" name="medicine_price[]" value="{{ medicine[3] }}">
+                ${{ medicine[3] }}
+              </td>
+              <td>
+                <input type="number" name="medicine_quantity[]" min="0" value="0" max="{{ medicine[2] }}">
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <br>
+                <div class="form-buttons">
+
+                  <button type="submit"> Confirm Purchase</button>
+                </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='sales.js') }}"></script>
+</body>
+
+</html>

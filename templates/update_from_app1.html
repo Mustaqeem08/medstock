@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>Update Medicine</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Name:</label>
+            <input type="text" name="name" class="form-control" value="{{ medicine[1] }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Stock:</label>
+            <input type="number" name="stock" class="form-control" value="{{ medicine[2] }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Price:</label>
+            <input type="number" name="price" class="form-control" value="{{ medicine[3] }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Min Stock:</label>
+            <input type="number" name="min_stock" class="form-control" value="{{ medicine[4] }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Expiry Date:</label>
+            <input type="date" name="expiry_date" class="form-control" value="{{ medicine[5] }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Medicine</button>
+    </form>
+</body>
+</html>
+

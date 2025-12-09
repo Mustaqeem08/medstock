@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ email }}</h1>
+
+    <h2>List of Medications</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Sno</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in iter %}
+            <tr>
+                <td>{{ row[0] }}</td> <!-- 'name' column -->
+                <td>{{ row[1] }}</td> <!-- 'price' column -->
+                <td>{{ row[2] }}</td> <!-- 'quantity' column -->
+                <td>{{ row[3] }}</td> <!-- 'quantity' column -->
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

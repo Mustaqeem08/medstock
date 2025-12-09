@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notification History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='notification_page.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 Notification History</h1>
+      <p>View and manage past notifications</p>
+    </header>
+
+    <section id="notificationsList" class="notifications">
+      <!-- Notifications will be listed here -->
+    </section>
+
+    <div class="form-buttons">
+      <a href="{{ url_for('dashboard') }}"><button>⬅ Back to Dashboard</button></a>
+    </div>
+
+  <script>const list = document.getElementById('notificationsList');
+
+  async function loadNotifications() {
+    list.innerHTML = '';
+
+    try {
+      const res = await fetch('/get_notifications');  // Updated route here
+      const messages = await res.json();
+
+      if (messages.length === 0) {
+        const noNotif = document.createElement('p');
+        noNotif.textContent = "No notifications to display.";
+        noNotif.style.color = "#ccc";
+        list.appendChild(noNotif);
+        return;
+      }
+
+      messages.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'notification';
+
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>${item.timestamp}</strong><br>${item.text}`;
+
+        div.appendChild(p);
+        list.appendChild(div);
+      });
+    } catch (error) {
+      console.error("Failed to load notifications:", error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadNotifications);
+  </script>
+</body>
+</html>

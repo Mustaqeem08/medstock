@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to Your Dashboard</h1>
+    <p>Your logged-in email: {{ email }}</p>
+
+    This is the last sno {{ iter }}
+    <form action="/newdb" method = "post">
+
+        <div class="form-group">
+            <label for="name">Database Name:</label>
+            {{iter}}_<input type="text" id="email" name="dbname" placeholder="Enter database name" required>
+        </div>
+        <div class="form-group">
+            <label for="dbpass">Database password</label>
+            <input type="password" id="dbpass" name="dbpass" placeholder="Enter database password" required>
+        </div>
+        <div class="form-group">
+            <label for="email"></label>
+            <input value="{{email}}" type="hidden" id="email" name="email" placeholder="Enter database password" required>
+        </div>
+        <div class="form-group">
+            <label for="sno"></label>
+            <input value="{{ iter }}" type="hidden" id="sno" name="sno" placeholder="Enter database password" required>
+        </div>
+        <button type="submit" class="signup-button">Submit</button>
+
+    </form>
+    <a href="/logout">Logout</a>
+</body>
+</html>

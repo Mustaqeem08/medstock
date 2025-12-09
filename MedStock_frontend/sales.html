@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Tracker</title>
+  <link rel="stylesheet" href="sales.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sales Tracker</h1>
+      <p>Record daily sales of medicines and other products</p>
+    </header>
+
+    <section class="form-section">
+      <form id="sales-form">
+        <div id="product-rows">
+          <div class="product-row">
+            <input type="text" name="productName" placeholder="Product Name" required>
+            <input type="number" name="stock" placeholder="Stock" required>
+            <input type="number" name="price" placeholder="Price" step="0.01" required>
+            <input type="number" name="quantity" placeholder="Quantity" required>
+            <button type="button" class="remove-btn" onclick="removeRow(this)">🗑</button>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="button" id="add-row">Add Product</button>
+          <button type="submit">Save Sale</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="sales-table">
+      <h2>Sales Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Quantity Sold</th>
+          </tr>
+        </thead>
+        <tbody id="sales-table-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="sales.js"></script>
+</body>
+</html>

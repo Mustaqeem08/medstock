@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body Styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #005f5f; /* Darker Teal Background for Contrast */
+}
+
+/* Welcome Text */
+.welcome {
+    font-size: 100px;
+    text-align: center;
+    font-family: system-ui;
+    font-weight: bolder;
+    margin: 10px;
+    color: #ffffff; /* White for High Contrast */
+}
+
+/* Login Box Styling */
+.login-box {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 700px;
+    height: 750px;
+    padding: 50px;
+    background-color: #e0f7f7; /* Light Teal Background for Contrast */
+    border-radius: 15px;
+    border: 5px solid #009999; /* Vibrant Teal Border */
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Login Header */
+.login-header {
+    text-align: center;
+    margin: 20px 0 40px 0;
+}
+
+.login-header header {
+    color: #003d3d; /* Darker Teal for Better Readability */
+    font-size: 30px;
+    font-weight: 600;
+}
+
+/* Input Fields Styling */
+.input-box .input-field {
+    width: 100%;
+    height: 60px;
+    font-size: 17px;
+    padding: 0 25px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    border: 2px solid #007777; /* Medium Teal Border */
+    background-color: #ffffff; /* White Background for Strong Contrast */
+    color: #003d3d;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    outline: none;
+    transition: .3s;
+}
+
+::placeholder {
+    font-weight: 500;
+    color: #007777; /* Medium Teal Placeholder */
+}
+
+.input-field:focus {
+    border-color: #00cccc; /* Bright Teal on Focus */
+    box-shadow: 0px 0px 10px rgba(0, 204, 204, 0.5);
+}
+
+/* Forgot Password Section */
+.forgot {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+section {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #005f5f; /* Dark Teal */
+}
+
+a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+section a {
+    color: #005f5f; /* Dark Teal */
+}
+
+/* Submit Button Styling */
+.input-submit {
+    position: relative;
+}
+
+.submit-btn {
+    width: 100%;
+    height: 60px;
+    background: #009999; /* Vibrant Teal */
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.input-submit label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: white;
+    font-size: 18px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #00cccc; /* Bright Teal on Hover */
+    transform: scale(1.05, 1);
+}
+
+/* Sign Up Link */
+.sign-up-link {
+    text-align: center;
+    font-size: 16px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.sign-up-link a {
+    color: #007777; /* Medium Teal */
+}
+
+.sign-up-link a:hover {
+    text-decoration: underline;
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 80px;
+    right: 80px;
+    width: 30px;
+    height: 30px;
+    background: #009999; /* Teal */
+    color: white;
+    text-align: center;
+    line-height: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: #00cccc; /* Bright Teal */
+}
+
+/* Error Messages */
+.error {
+    color: red;
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Input State & Region (Dropdown) Fields */
+.state, .region {
+    background-color: #ffffff;
+    width: 100%;
+    height: 60px;
+    font-size: 17px;
+    padding: 0 25px;
+    margin-bottom: 10px;
+    border-radius: 30px;
+    border: 2px solid #007777;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    outline: none;
+    transition: .3s;
+    color: #003d3d;
+}
+
+.state:focus, .region:focus {
+    border-color: #00cccc;
+    box-shadow: 0px 0px 10px rgba(0, 204, 204, 0.5);
+}

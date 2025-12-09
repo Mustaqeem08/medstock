@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Body with Gradient Background */
+body {
+    background: linear-gradient(to right, #004d4d, #008080);
+    color: #ffffff;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00cccc;
+}
+
+nav a {
+    text-decoration: none;
+    color: #00e6e6;
+    margin: 0 15px;
+    font-size: 16px;
+}
+
+.btn {
+    background: #00cccc;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #009999;
+    transform: scale(1.05);
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px;
+}
+
+.hero-text h1 {
+    font-size: 40px;
+    color: #00e6e6;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #b3ffff;
+}
+
+.hero-image img {
+    max-width: 400px; /* Set a fixed max width */
+    width: 100%; /* Make it responsive */
+    height: auto; /* Maintain aspect ratio */
+    display: block;
+    margin:20px;
+    border-radius: 10px;
+    border: 10px;
+}
+
+
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #00cccc;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cta-btn:hover {
+    background: #009999;
+    transform: scale(1.1);
+}
+
+/* Features Section */
+.features {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    margin: 30px;
+}
+
+.features h2 {
+    color: #00e6e6;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    max-width: 300px;
+    background: #004d4d;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+    color: white;
+}
+
+.feature:hover {
+    background: #006666;
+    transform: translateY(-5px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #002222;
+    color: white;
+    margin-top: 20px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    padding: 40px 20px;
+  }
+  
+  h2 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: #00cccc;
+    text-align: center;
+  }
+  
+  .steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .step {
+    position: relative;
+    width: 140px;
+    height: 180px;
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+  }
+  
+  .step:hover {
+    transform: translateY(-5px);
+  }
+  
+  .icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+  
+  .text {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  
+  .number {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    opacity: 0.8;
+  }
+  
+  /* Individual Step Colors */
+  .step1 { background: linear-gradient(135deg, #6A82FB, #5C6BC0); }
+  .step2 { background: linear-gradient(135deg, #56CCF2, #2F80ED); }
+  .step3 { background: linear-gradient(135deg, #00C9A7, #00B894); }
+  .step4 { background: linear-gradient(135deg, #00C9A7, #38EF7D); }
+  .step5 { background: linear-gradient(135deg, #D38312, #A83279); }
+  .step6 { background: linear-gradient(135deg, #8E2DE2, #4A00E0); }
+  
+  
+  
+  

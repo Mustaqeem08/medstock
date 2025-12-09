@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>All Medicines</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Min Stock</th>
+            <th>Expiry Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for med in medicines %}
+        <tr>
+            <td>{{ med[1] }}</td>
+            <td>{{ med[2] }}</td>
+            <td>{{ med[3] }}</td>
+            <td>{{ med[4] }}</td>
+            <td>
+                <a href="{{ url_for('update_medicine', medicine_id=med[0]) }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{{ url_for('delete_medicine', medicine_id=med[0]) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

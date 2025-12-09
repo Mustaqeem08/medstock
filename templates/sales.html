@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sales.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Sales Tracker</h1>
+            <p>Record daily sales of medicines and other products</p>
+        </header>
+
+        <section class="form-section">
+            {% if errors %}
+            <div class="error-container" style="color: red; margin-top: 10px;">
+                <ul>
+                    {% for error in errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            <form action="{{ url_for('sales') }}" id="sales-form" method="post">
+                <!-- Customer Info -->
+                <div class="customer-info">
+                    <input type="text" id="customerName" name="customerName" placeholder="Customer Name" required />
+                    <input type="text" id="customerContact" name="customerContact" placeholder="Customer Contact"
+                        required />
+                </div>
+
+                <datalist id="medicineList"></datalist>
+                <!-- Product Rows -->
+                <div id="product-rows">
+                    <div class="product-row">
+                        <input type="text" name="medicine_name[]" list="medicineList" placeholder="Product Name"
+                            autocomplete="off" required>
+
+                        <input type="number" name="medicine_price[]" placeholder="Price (single-unit)" step="0.01"
+                            required readonly>
+
+                        <input type="number" name="medicine_quantity[]" placeholder="Quantity (per-unit)" required>
+                        <button type="button" class="remove-btn" onclick="removeRow(this)">🗑</button>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-buttons">
+                    <button type="button" id="add-row">Add Product</button>
+                    <button type="submit">Confirm Purchase</button>
+                    <!-- <button type="button" id="next-customer">Next Customer</button> -->
+                </div>
+            </form>
+        </section>
+
+        <section hidden class="sales-buttons">
+            <button onclick="filterSales('daily')">View Daily Sales</button>
+            <button onclick="filterSales('weekly')">View Weekly Sales</button>
+            <button onclick="filterSales('monthly')">View Monthly Sales</button>
+        </section>
+
+        <section hidden class="sales-table">
+            <h2>Sales Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Price (single-unit)</th>
+                        <th>Quantity (per-unit)</th>
+                        <th>Total</th>
+                        <th>Customer Name</th>
+                        <th>Contact</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-table-body"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        // Add new product row
+        document.getElementById('add-row').addEventListener('click', function () {
+            const productRows = document.getElementById('product-rows');
+            const newRow = document.createElement('div');
+            newRow.className = 'product-row';
+            newRow.innerHTML = `
+  <input type="text" name="medicine_name[]" list="medicineList" placeholder="Product Name" required>
+  <input type="number" name="medicine_price[]" placeholder="Price (single-unit)" step="0.01" required readonly>
+  <input type="number" name="medicine_quantity[]" placeholder="Quantity (per-unit)" required>
+  <button type="button" class="remove-btn" onclick="removeRow(this)">🗑</button>
+`;
+
+            productRows.appendChild(newRow);
+        });
+
+        // Remove product row
+        function removeRow(button) {
+            const row = button.parentNode;
+            row.parentNode.removeChild(row);
+        }
+
+        // Handle form submission
+        // document.getElementById('sales-form').addEventListener('submit', function (e) {
+        //   e.preventDefault();
+        //   alert("Sale saved! (functionality for saving data goes here)");
+        //   // You can replace the alert with actual logic to save the sale
+        // });
+
+        // Handle next customer
+    //     document.getElementById('next-customer').addEventListener('click', function () {
+    //         document.getElementById('sales-form').reset();
+    //         document.getElementById('product-rows').innerHTML = `
+    //     <div class="product-row">
+    //       <input type="text" name="productName" placeholder="Product Name" required>
+    //       <input type="number" name="price" placeholder="Price (single-unit)" step="0.01" required readonly>
+    //       <input type="number" name="quantity" placeholder="Quantity (per-unit)" required>
+    //       <button type="button" class="remove-btn" onclick="removeRow(this)">🗑</button>
+    //     </div>
+    //   `;
+    //     });
+        document.getElementById('sales-form').addEventListener('submit', function () {
+            // Delay form reset to let the PDF start downloading
+            setTimeout(() => {
+                document.getElementById('sales-form').reset();
+
+                // Reset product rows to default one row
+                document.getElementById('product-rows').innerHTML = `
+    <div class="product-row">
+        <input type="text" name="medicine_name[]" list="medicineList" placeholder="Product Name" required>
+        <input type="number" name="medicine_price[]" placeholder="Price (single-unit)" step="0.01" required readonly>
+        <input type="number" name="medicine_quantity[]" placeholder="Quantity (per-unit)" required>
+        <button type="button" class="remove-btn" onclick="removeRow(this)">🗑</button>
+    </div>
+`;
+            }, 7500); // Adjust delay if needed
+        });
+        // Filter sales (dummy logic)
+        function filterSales(period) {
+            alert("Filter applied: " + period);
+            // Real filtering logic should go here
+        }
+        document.addEventListener('input', function (event) {
+            if (event.target && event.target.name === 'medicine_name[]') {
+                const input = event.target;
+                const row = input.closest('.product-row');
+                const priceInput = row.querySelector('input[name="medicine_price[]"]');
+                const medicineName = input.value;
+
+                fetch(`/get_medicine_price?name=${encodeURIComponent(medicineName)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Fetched price:', data);
+                        if (data.price !== null && !isNaN(data.price)) {
+                            priceInput.value = parseFloat(data.price).toFixed(2);
+                        } else {
+                            priceInput.value = '';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching price:', error);
+                    });
+            }
+        });
+        fetch('/get_medicine_names')
+            .then(res => res.json())
+            .then(names => {
+                const datalist = document.getElementById('medicineList');
+                datalist.innerHTML = ''; // clear old options
+                names.forEach(name => {
+                    const option = document.createElement('option');
+                    option.value = name;
+                    datalist.appendChild(option);
+                });
+            })
+            .catch(err => console.error('Error loading medicine names:', err));
+    </script>
+</body>
+
+</html>

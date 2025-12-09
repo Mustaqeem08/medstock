@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">Medicine Inventory System</h1>
+    <nav class="mb-4">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Home</a>
+        <a href="{{ url_for('medicines') }}" class="btn btn-secondary">Medicines</a>
+        <a href="{{ url_for('add_medicine') }}" class="btn btn-success">Add Medicine</a>
+        <a href="{{ url_for('notifications') }}" class="btn btn-warning">Notifications</a>
+    </nav>
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

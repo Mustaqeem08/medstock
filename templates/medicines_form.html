@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Medicines</title>
+    <style>
+        .medicine-entry {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Enter Medicines</h1>
+    <form action="/submit_medicines" method="POST">
+        <div id="medicines-container">
+            <div class="medicine-entry">
+                <input type="text" name="medicine_name[]" placeholder="Medicine Name" required>
+                <input type="number" name="medicine_price[]" placeholder="Price" step="0.01" required>
+                <input type="number" name="medicine_quantity[]" placeholder="Quantity" required>
+            </div>
+        </div>
+        <button type="button" onclick="addMedicine()">Add Another Medicine</button>
+        <br><br>
+        <input type="submit" value="Submit Medicines">
+    </form>
+
+    <script>
+        function addMedicine() {
+            let container = document.getElementById('medicines-container');
+            let medicineEntry = document.createElement('div');
+            medicineEntry.classList.add('medicine-entry');
+            
+            medicineEntry.innerHTML = `
+                <input type="text" name="medicine_name[]" placeholder="Medicine Name" required>
+                <input type="number" name="medicine_price[]" placeholder="Price" step="0.01" required>
+                <input type="number" name="medicine_quantity[]" placeholder="Quantity" required>
+            `;
+            container.appendChild(medicineEntry);
+        }
+    </script>
+</body>
+</html>

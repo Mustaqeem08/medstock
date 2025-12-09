@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <h2>📊 Sales Analytics Dashboard</h2>
+
+    <div class="card">
+        <h3>💰 Total Weekly Income</h3>
+        <p class="highlight">₹{{ weekly_income }}</p>
+    </div>
+
+    <!-- <div class="card">
+        <h3>🏆 Most Purchased Medicine</h3>
+        <p><span class="highlight">{{ most_medicine }}</span> — {{ most_qty }} units sold</p>
+    </div>
+
+    <div class="card">
+        <h3>⚠ Least Purchased Medicine</h3>
+        <p><span class="highlight">{{ least_medicine }}</span> — {{ least_qty }} units sold</p>
+    </div> -->
+
+    <div class="card">
+        <h3>📅 Weekly Sales Overview</h3>
+        <div class="chart-row">
+            <canvas id="weeklyPie"></canvas>
+            <canvas id="weeklyBar"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📆 Monthly Sales Overview</h3>
+        <div class="chart-row">
+            <canvas id="monthlyPie"></canvas>
+            <canvas id="monthlyBar"></canvas>
+        </div>
+    </div>
+
+    <!-- <div class="card">
+        <h3>📊 Yearly Sales Overview</h3>
+        <div class="chart-row">
+            <canvas id="yearlyPie"></canvas>
+            <canvas id="yearlyBar"></canvas>
+        </div>
+    </div> -->
+
+    <div class="card">
+        <h3>💊 Medicine-wise Sales Summary</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine Name</th>
+                        <th>Total Units Sold</th>
+                        <th>Total Revenue (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, units, revenue in medicine_wise_sales %}
+                    <tr>
+                        <td>{{ name }}</td>
+                        <td>{{ units }}</td>
+                        <td>{{ revenue }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- <div class="card">
+        <h3>🧾 Purchase History</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Contact</th>
+                        <th>Medicine</th>
+                        <th>Qty</th>
+                        <th>Price/Unit (₹)</th>
+                        <th>Total Price (₹)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[4] }}</td>
+                        <td>{{ row[5] }}</td>
+                        <td>{{ row[6] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div> -->
+
+    <script>
+        const weeklyLabels = {{ weekly_labels | tojson }};
+        const weeklySales = {{ weekly_sales | tojson }};
+        const monthlyLabels = {{ monthly_labels | tojson }};
+        const monthlySales = {{ monthly_sales | tojson }};
+        // const weeklyLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        // const weeklySales = [1200, 1900, 3000, 2500, 3200, 4000, 3800];
+        // const monthlyLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+        // const monthlySales = [12000, 15000, 17000, 22000, 24000, 20000];
+        // const yearlyLabels = ['2020', '2021', '2022', '2023', '2024'];
+        // const yearlySales = [140000, 160000, 180000, 210000, 230000];
+
+        const blueShades = ['#4fc3f7', '#29b6f6', '#0288d1', '#01579b', '#81d4fa'];
+        const greenShades = ['#a5d6a7', '#66bb6a', '#43a047', '#2e7d32', '#1b5e20'];
+        const orangeShades = ['#ffcc80', '#ffb74d', '#ffa726', '#fb8c00', '#ef6c00'];
+
+        function createChart(ctxId, type, labels, data, colors, labelText) {
+            new Chart(document.getElementById(ctxId), {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: labelText,
+                        data: data,
+                        backgroundColor: colors
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: type === 'pie' ? 'bottom' : 'top',
+                            labels: { color: '#ffffff' }
+                        }
+                    },
+                    scales: type === 'bar' ? {
+                        x: { ticks: { color: '#ffffff' } },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#ffffff' }
+                        }
+                    } : {}
+                }
+            });
+        }
+
+        createChart('weeklyPie', 'pie', weeklyLabels, weeklySales, blueShades, 'Weekly Sales');
+        createChart('weeklyBar', 'bar', weeklyLabels, weeklySales, ['#4fc3f7'], 'Weekly Sales (₹)');
+        createChart('monthlyPie', 'pie', monthlyLabels, monthlySales, greenShades, 'Monthly Sales');
+        createChart('monthlyBar', 'bar', monthlyLabels, monthlySales, ['#66bb6a'], 'Monthly Sales (₹)');
+        // createChart('yearlyPie', 'pie', yearlyLabels, yearlySales, orangeShades, 'Yearly Sales');
+        // createChart('yearlyBar', 'bar', yearlyLabels, yearlySales, ['#fb8c00'], 'Yearly Sales (₹)');
+    </script>
+
+</body>
+</html>

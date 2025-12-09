@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form method="POST" action="/submit_purchase">
+        <label for="medicine_name">Medicine Name:</label>
+        <input type="text" name="medicine_name[]">
+        
+        <label for="medicine_price">Price:</label>
+        <input type="number" name="medicine_price[]">
+        
+        <label for="medicine_quantity">Quantity:</label>
+        <input type="number" name="medicine_quantity[]">
+        
+        <input type="submit" value="Confirm Purchase">
+    </form>
+</body>
+</html>

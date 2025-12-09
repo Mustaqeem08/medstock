@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <title>Login</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="welcome">
+            <p class="welcome-text">WELCOME</p>
+        </div>
+
+        <div class="login-box">
+            <div class="login-header">
+                <header>Login</header>
+            </div>
+            <a href="landing_page.html" target="_blank"><div class="close-btn" id="close-btn">&times;</div></a>
+
+            <form id="login-form" action="/fetch_logged" method="post">
+                <div class="input-box">
+                    <input type="text" class="input-field" name="email" id="username" placeholder="Email" autocomplete="off">
+                    <span id="usernameError" class="error"></span>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" class="input-field" name="password" id="password" placeholder="Password" autocomplete="off">
+                    <span id="passwordError" class="error"></span>
+                </div>
+
+                <div class="forgot">
+                    <section>
+                        <a href="#">Forgot password?</a>
+                    </section>
+                </div>
+
+                <div class="input-submit">
+                    <button type="submit" class="submit-btn" id="submit"></button>
+                    <label for="submit">Login</label>
+                </div>
+            </form>
+
+           
+            <div class="sign-up-link">
+                <p style="color: rgb(202, 193, 193);">Don't have an account? <a href="{{ url_for('template', filename='signup.html') }}" target="_blank">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (event) {
+            document.getElementById("usernameError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if (username === "") {
+                event.preventDefault();
+                document.getElementById("usernameError").innerHTML = "Email is required";
+            }
+
+            if (password === "") {
+                event.preventDefault();
+                document.getElementById("passwordError").innerHTML = "Password is required";
+            }
+        });
+    </script>
+</body>
+</html>

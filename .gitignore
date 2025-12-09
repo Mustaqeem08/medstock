@@ -1,0 +1,7 @@
+# created by virtualenv automatically
+
+.env
+
+# Directories and files to ignore
+__pycache__/
+*.pyc

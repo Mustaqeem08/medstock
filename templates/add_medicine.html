@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+
+    <h2>Add New Medicine</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Name:</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Stock:</label>
+            <input type="number" name="stock" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Price:</label>
+            <input type="number" name="price" class="form-control" step = "0.01" required>
+        </div>
+        <div class="mb-3">
+            <label>Minimum Stock:</label>
+            <input type="number" name="min_stock" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Expiry Date:</label>
+            <input type="date" name="expiry_date" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success">Add Medicine</button>
+    </form>
+</body>
+</html>
+{% endblock %}

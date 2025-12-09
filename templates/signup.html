@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <title>Login</title>
+</head>
+
+<body>
+    <div class="container">
+    <div class="welcome">
+        <p class id="welcome">WELCOME</p>
+    </div>
+    
+    <div class="login-box">
+        <div class="login-header">
+            <header>Sign-Up</header>
+        </div>
+        <a href="index.html">
+        <a href="landing_page.html" target="_blank"><div class="close-btn" id="close-btn">&times;</div></a>
+        <form id="login-form" action="/fetch_signedup" method="post">
+        <div class="input-box">
+            <input type="text" class="input-field" name="name" id="username" placeholder="Username" autocomplete="off">
+            <span id="usernameError" class="error"></span>
+        </div>
+        <div class="input-box">
+            <input type="text" class="input-field" name="email" id="email" placeholder="Email" autocomplete="off">
+            <span id="emailError" class="error"></span>
+        </div>
+        <div class="input-box">
+            <input type="text" class="input-field" name="phno" id="phone" placeholder="Phone Number" autocomplete="off">
+            <span id="phoneError" class="error"></span>
+        </div>
+        <div class="input-box">
+            <input type="password" class="input-field" name="password" id="pass" placeholder="Password" autocomplete="off">
+            <span id="passError" class="error"></span>
+        </div>
+        <div class="input-box">
+            <input type="password" class="input-field" name="confirm-pass" id="confirm-pass" placeholder="Confirm Password" autocomplete="off">
+            <span id="confirmPassError" class="error"></span>
+        </div>
+        <div class="input-submit">
+            <button type="submit" class="submit-btn" id="submit"></button>
+            <label for="submit">Sign In</label>
+        </div>
+       </form>
+        <div class="forgot">
+            <section>
+                <a href="#">Forgot password</a>
+            </section>
+        </div>
+        <!-- <div class="sign-up-link">
+            <p style="color: rgb(202, 193, 193);">Don't have account? <a href="signup1.html" target="blank" >Sign Up</a></p>
+        </div> -->
+    </div>
+    </div>
+    <br>
+    <br>
+    <br>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (event) {
+            // Reset error messages
+            document.getElementById("usernameError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("phoneError").innerHTML = "";
+            document.getElementById("passError").innerHTML = "";
+            document.getElementById("confirmPassError").innerHTML = "";
+
+            // Get form values
+            var username = document.getElementById("username").value;
+            var email = document.getElementById("email").value;
+            var phone = document.getElementById("phone").value;
+            var password = document.getElementById("pass").value;
+            var confirmPassword = document.getElementById("confirm-pass").value;
+
+            if (username === "") {
+                event.preventDefault();
+                document.getElementById("usernameError").innerHTML = "Username is required";
+            }
+            if (email === "") {
+                event.preventDefault();
+                document.getElementById("emailError").innerHTML = "Email is required";
+            } else {
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    event.preventDefault();
+                    document.getElementById("emailError").innerHTML = "Invalid email format";
+                }
+            }
+            if (phone === "") {
+                event.preventDefault();
+                document.getElementById("phoneError").innerHTML = "Phone number is required";
+            }
+            if (password === "") {
+                event.preventDefault();
+                document.getElementById("passError").innerHTML = "Password is required";
+            }
+            if (confirmPassword === "") {
+                event.preventDefault();
+                document.getElementById("confirmPassError").innerHTML = "Please confirm your password";
+            } else if (password !== confirmPassword) {
+                event.preventDefault();
+                document.getElementById("confirmPassError").innerHTML = "Passwords do not match";
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+<!-- to check the password while logging in -->
+<!-- raw_password = input("Enter your password: ")
+
+with connection.cursor() as cursor:
+    sql_query = "SELECT password FROM users WHERE username = %s"
+    cursor.execute(sql_query, (username,))
+    stored_password = cursor.fetchone()
+
+if stored_password and bcrypt.checkpw(raw_password.encode('utf-8'), stored_password[0].encode('utf-8')):
+    print("Login successful!")
+else:
+    print("Invalid username or password.") -->
+
